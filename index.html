@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
@@ -10,9 +11,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237c3aed'/%3E%3C/svg%3E">
 <style>
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; max-width: 100%; overflow-x: clip; }
+  body { margin: 0; max-width: 100%; overflow-x: clip; }
   a { color: #7c3aed; text-decoration: none; }
   a:hover { color: #4c1d95; }
   ::selection { background: #e9d5ff; }
@@ -22,7 +23,7 @@
   @keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
   @keyframes softglow { 0%,100% { opacity:.5; } 50% { opacity:.85; } }
 
-  /* hover (substitui o style-hover do editor) */
+  /* hover */
   .hv-wa:hover { background: #4c1d95 !important; }
   .hv-primary:hover { background: #4c1d95 !important; transform: translateY(-1px); }
   .hv-ghost:hover { border-color: #7c3aed !important; color: #7c3aed !important; }
@@ -31,40 +32,78 @@
   .hv-lift:hover { transform: translateY(-2px); }
   .hv-white:hover { color: #fff !important; }
 
-  /* responsivo */
+  /* responsivo tablet / mobile */
   @media (max-width: 900px) {
-    .hero-grid { grid-template-columns: 1fr !important; gap: 44px !important; padding: 52px 24px 64px !important; }
+    .hero-grid { grid-template-columns: 1fr !important; gap: 44px !important; padding: 44px 20px 92px !important; }
     .ad-grid, .svc-grid, .steps-grid, .about-grid, .proj-grid { grid-template-columns: 1fr !important; }
     .h1-hero { font-size: 40px !important; }
     .h2-big { font-size: 32px !important; }
-    .sec-pad { padding: 64px 24px !important; }
+    .sec-pad { padding: 64px 20px !important; }
     .about-photo { max-width: 320px; }
   }
+
+  /* ajustes específicos para celular (Android e iOS) */
+  @media (max-width: 640px) {
+    .site-header__inner {
+      padding: 12px 14px !important;
+      gap: 8px !important;
+    }
+    .site-brand {
+      font-size: 15px !important;
+    }
+    .site-nav {
+      gap: 10px !important;
+    }
+    .site-nav__link {
+      font-size: 13px !important;
+    }
+    .site-nav__wa {
+      padding: 8px 11px !important;
+      font-size: 12px !important;
+      gap: 6px !important;
+    }
+    .wa-label-mobile {
+      display: none;
+    }
+    .hero-grid {
+      padding: 32px 18px 104px !important;
+      gap: 36px !important;
+    }
+    .hero-cta-group {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .hero-cta-group a {
+      justify-content: center;
+    }
+  }
+
   @media (max-width: 480px) {
     .h1-hero { font-size: 33px !important; }
     .h2-big { font-size: 27px !important; }
     .cta-big { font-size: 30px !important; }
   }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    * { animation: none !important; }
+    *, *::before, *::after { animation: none !important; }
     .hv-card, .hv-primary, .hv-lift { transition: none !important; }
   }
 </style>
 </head>
 <body>
-<div id="top" style="font-family: 'Manrope', system-ui, sans-serif; color: #e8e6ec; background: linear-gradient(180deg,#2c2c31 0%,#1a1a1d 100%); overflow-x: hidden;">
+<div id="top" style="font-family: 'Manrope', system-ui, sans-serif; color: #e8e6ec; background: linear-gradient(180deg,#2c2c31 0%,#1a1a1d 100%); overflow-x: clip;">
 
   <!-- HEADER -->
-  <header style="position: sticky; top: 0; z-index: 50; background: rgba(28,28,32,.86); backdrop-filter: blur(10px); border-bottom: 1px solid #3a3a40;">
-    <div style="max-width: 1180px; margin: 0 auto; padding: 16px 28px; display: flex; align-items: center; justify-content: space-between; gap: 20px;">
-      <a href="#top" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -.02em; color: #f5f3fa;">SUELEN BUENO</a>
-      <nav style="display: flex; align-items: center; gap: 26px;">
-        <a href="#servicos" style="font-weight: 600; font-size: 15px; color: #c7c2d1;">Serviços</a>
-        <a href="#projetos" style="font-weight: 600; font-size: 15px; color: #c7c2d1;">Projetos</a>
-        <a href="https://wa.me/11972008449?text=Oi!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20queria%20saber%20mais." target="_blank" rel="noopener" class="hv-wa" style="display: inline-flex; align-items: center; gap: 9px; background: #7c3aed; color: #fff; font-weight: 700; font-size: 15px; padding: 11px 20px; border-radius: 999px; box-shadow: 0 6px 18px -8px rgba(124,58,237,.7); transition: background .2s;">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="#fff"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.85 9.85 0 001.599 5.283l-1 3.652 3.891-1.634zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.149-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414z"/></svg>
-          Chamar no WhatsApp
+  <header class="site-header" style="position: sticky; top: 0; z-index: 50; background: rgba(28,28,32,.86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid #3a3a40;">
+    <div class="site-header__inner" style="max-width: 1180px; margin: 0 auto; padding: 16px 28px; display: flex; align-items: center; justify-content: space-between; gap: 20px;">
+      <a href="#top" class="site-brand" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -.02em; color: #f5f3fa; white-space: nowrap;">SUELEN BUENO</a>
+      <nav class="site-nav" aria-label="Navegação principal" style="display: flex; align-items: center; gap: 26px;">
+        <a href="#servicos" class="site-nav__link" style="font-weight: 600; font-size: 15px; color: #c7c2d1; white-space: nowrap;">Serviços</a>
+        <a href="#projetos" class="site-nav__link" style="font-weight: 600; font-size: 15px; color: #c7c2d1; white-space: nowrap;">Projetos</a>
+        <a href="https://wa.me/11972008449?text=Oi!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20queria%20saber%20mais." target="_blank" rel="noopener" class="hv-wa site-nav__wa" aria-label="Chamar no WhatsApp" style="display: inline-flex; align-items: center; gap: 9px; background: #7c3aed; color: #fff; font-weight: 700; font-size: 15px; padding: 11px 20px; border-radius: 999px; box-shadow: 0 6px 18px -8px rgba(124,58,237,.7); transition: background .2s; white-space: nowrap; flex-shrink: 0;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="#fff" aria-hidden="true" style="flex-shrink: 0;"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.85 9.85 0 001.599 5.283l-1 3.652 3.891-1.634zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.149-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414z"/></svg>
+          <span class="wa-label-mobile">Chamar no WhatsApp</span>
         </a>
       </nav>
     </div>
@@ -83,11 +122,11 @@
           Seu negócio cresce quando o digital<span style="color: #a855f7;"> trabalha por você.</span>
         </h1>
         <p style="font-size: 18.5px; line-height: 1.6; color: #c9c5d1; max-width: 520px; margin: 24px 0 0;">
-          Desenvolvo sites modernos, sistemas e agentes de IA eficientes que ajudam empresas <strong style="color:#f5f3fa;"></strong> a atraírem mais clientes.
+          Desenvolvo sites modernos, sistemas e agentes de IA eficientes que ajudam empresas a atraírem mais clientes.
         </p>
-        <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px;">
-          <a href="https://wa.me/?text=Oi!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20queria%20saber%20mais." target="_blank" rel="noopener" class="hv-primary" style="display: inline-flex; align-items: center; gap: 10px; background: #7c3aed; color: #fff; font-weight: 700; font-size: 16px; padding: 16px 26px; border-radius: 12px; box-shadow: 0 14px 30px -12px rgba(124,58,237,.8); transition: background .2s, transform .2s;">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="#fff"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.85 9.85 0 001.599 5.283l-1 3.652 3.891-1.634zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.149-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414z"/></svg>
+        <div class="hero-cta-group" style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px;">
+          <a href="https://wa.me/11972008449?text=Oi!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20queria%20saber%20mais." target="_blank" rel="noopener" class="hv-primary" style="display: inline-flex; align-items: center; gap: 10px; background: #7c3aed; color: #fff; font-weight: 700; font-size: 16px; padding: 16px 26px; border-radius: 12px; box-shadow: 0 14px 30px -12px rgba(124,58,237,.8); transition: background .2s, transform .2s;">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.85 9.85 0 001.599 5.283l-1 3.652 3.891-1.634zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.149-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414z"/></svg>
             Falar comigo agora
           </a>
           <a href="#servicos" class="hv-ghost" style="display: inline-flex; align-items: center; gap: 8px; background: #2a2a30; color: #f5f3fa; font-weight: 700; font-size: 16px; padding: 16px 24px; border-radius: 12px; border: 1.5px solid #4a4152; transition: border-color .2s, color .2s;">Ver serviços</a>
@@ -110,7 +149,7 @@
                 <div style="color: #fff; font-weight: 700; font-size: 15px;">Seu Atendimento</div>
                 <div style="color: #a9d8cf; font-size: 12px; display: flex; align-items: center; gap: 6px;">online agora</div>
               </div>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="#cfe9e3"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24 11.4 11.4 0 003.57.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.57 3.57 1 1 0 01-.25 1.02l-2.2 2.2z"/></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#cfe9e3" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24 11.4 11.4 0 003.57.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.57 3.57 1 1 0 01-.25 1.02l-2.2 2.2z"/></svg>
             </div>
             <div style="background: #efe7dd; padding: 18px 14px 14px; display: flex; flex-direction: column; gap: 9px; min-height: 320px;">
               <div style="align-self: center; background: #e9d5ff; color: #6b21a8; font-size: 11px; font-weight: 600; padding: 5px 12px; border-radius: 8px; animation: bubbleIn .5s ease both;">HOJE</div>
@@ -134,7 +173,7 @@
             </div>
             <div style="display: flex; align-items: center; gap: 8px; background: #efe7dd; padding: 10px 12px 12px;">
               <div style="flex: 1; background: #fff; border-radius: 999px; padding: 10px 14px; color: #98a29b; font-size: 13px;">Mensagem</div>
-              <div style="width: 40px; height: 40px; border-radius: 50%; background: #7c3aed; display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></div>
+              <div style="width: 40px; height: 40px; border-radius: 50%; background: #7c3aed; display: flex; align-items: center; justify-content: center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></div>
             </div>
           </div>
         </div>
@@ -179,21 +218,21 @@
       <div class="svc-grid" style="display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; margin-top: 48px;">
         <div class="hv-card" style="background: #2a2a30; border: 1px solid #3a3a40; border-radius: 20px; padding: 30px;">
           <div style="width: 52px; height: 52px; border-radius: 14px; background: #f1e8fc; display: flex; align-items: center; justify-content: center; margin-bottom: 22px;">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg>
           </div>
           <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 21px; margin: 0 0 10px; color: #f5f3fa;">Site ou página que vende</h3>
           <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #b8b3c2;">Um endereço profissional que aparece no Google e leva quem te acha direto pro seu WhatsApp, pronto pra fechar.</p>
         </div>
         <div class="hv-card" style="background: #2a2a30; border: 1px solid #3a3a40; border-radius: 20px; padding: 30px;">
           <div style="width: 52px; height: 52px; border-radius: 14px; background: #f1e8fc; display: flex; align-items: center; justify-content: center; margin-bottom: 22px;">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-9 8.5 8.5 8.5 0 01-3.9-.9L3 21l1.9-4.1A8.38 8.38 0 013.5 11 8.5 8.5 0 0112 3a8.5 8.5 0 019 8.5z"/></svg>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 01-9 8.5 8.5 8.5 0 01-3.9-.9L3 21l1.9-4.1A8.38 8.38 0 013.5 11 8.5 8.5 0 0112 3a8.5 8.5 0 019 8.5z"/></svg>
           </div>
           <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 21px; margin: 0 0 10px; color: #f5f3fa;">Agente no WhatsApp</h3>
           <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #b8b3c2;">Responde seu cliente na hora, dia e noite, tira dúvidas e agenda por você. Nenhuma venda perdida por demora.</p>
         </div>
         <div class="hv-card" style="background: #2a2a30; border: 1px solid #3a3a40; border-radius: 20px; padding: 30px;">
           <div style="width: 52px; height: 52px; border-radius: 14px; background: #f1e8fc; display: flex; align-items: center; justify-content: center; margin-bottom: 22px;">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
           </div>
           <h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 21px; margin: 0 0 10px; color: #f5f3fa;">Sistema sob medida</h3>
           <p style="margin: 0; font-size: 15.5px; line-height: 1.6; color: #b8b3c2;">Agenda, cadastro e controle do seu jeito, num só lugar. Chega de anotar tudo no caderno e perder informação.</p>
@@ -217,7 +256,6 @@
               <span style="width: 9px; height: 9px; border-radius: 50%; background: #4a4152;"></span>
             </div>
             <div style="aspect-ratio: 16/10; background: linear-gradient(150deg,#7c3aed,#4c1d95); overflow: hidden;">
-              <!-- TROCAR IMAGEM: salve um print em ./projetos/ e use o caminho local no src -->
               <img src="https://image.thum.io/get/width/1200/crop/750/https://cafe-sa.vercel.app/" alt="Página inicial do site da cafeteria Coffee, em Santo André" width="1200" height="750" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: top; display: block;">
             </div>
           </a>
@@ -238,7 +276,6 @@
               <span style="width: 9px; height: 9px; border-radius: 50%; background: #4a4152;"></span>
             </div>
             <div style="aspect-ratio: 16/10; background: linear-gradient(150deg,#7c3aed,#4c1d95); overflow: hidden;">
-              <!-- TROCAR IMAGEM: salve um print em ./projetos/ e use o caminho local no src -->
               <img src="https://image.thum.io/get/width/1200/crop/750/https://studionails-suelen1.vercel.app/" alt="Página inicial do site do Studio Nails, estúdio de unhas no Paraíso" width="1200" height="750" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; object-position: top; display: block;">
             </div>
           </a>
@@ -282,64 +319,40 @@
 
   <!-- QUEM SOU -->
   <section style="background: linear-gradient(180deg,#232327 0%,#1a1a1d 100%);">
-  <div class="about-grid sec-pad" style="max-width: 1180px; margin: 0 auto; padding: 88px 28px; display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: center;">
-    <div>
-      <span style="font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #a855f7;">Quem sou</span>
-      <div class="about-photo" style="margin-top: 24px; width: 100%; aspect-ratio: 3/4; border-radius: 20px; background: linear-gradient(150deg,#7c3aed,#4c1d95); display: flex; align-items: flex-end; overflow: hidden; color: rgba(255,255,255,.65); font-size: 13px; font-weight: 600;">
-        <img src="./foto/foto_perfil.webp"alt="Suelen Bueno" style="width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 20px;">
+    <div class="about-grid sec-pad" style="max-width: 1180px; margin: 0 auto; padding: 88px 28px; display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: center;">
+      <div>
+        <span style="font-weight: 700; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #a855f7;">Quem sou</span>
+        <div class="about-photo" style="margin-top: 24px; width: 100%; aspect-ratio: 3/4; border-radius: 20px; background: linear-gradient(150deg,#7c3aed,#4c1d95); overflow: hidden;">
+          <img src="./foto/foto_perfil.webp" alt="Suelen Bueno" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+        </div>
       </div>
-    </div>
-    <div>
-        <h2 class="h2-big" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px; line-height: 1.12; letter-spacing: -.02em; margin: 0; color: #f5f3fa;">Prazer em te ver por aqui! Sou a Suelen Bueno, de Santo André-SP</h2>
-        <p style="font-size: 17.5px; line-height: 1.65; color: #c9c5d1; margin: 22px 0 0;">Comecei a trabalhar com tecnologia por um motivo simples: ajudar dono de negócio a vender mais e perder menos tempo com tarefa manual. Não gosto de complicar.</p>
-        <p style="font-size: 17.5px; line-height: 1.65; color: #c9c5d1; margin: 18px 0 0;">Meu trabalho é resolver um problema concreto do seu negócio e deixar a parte técnica comigo. Se você topar, o primeiro passo é uma conversa rápida no WhatsApp, sem compromisso.</p>
-        <a href="https://wa.me/11972008449?text=Oi!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20queria%20saber%20mais." target="_blank" rel="noopener" class="hv-wa" style="display: inline-flex; align-items: center; gap: 10px; margin-top: 28px; background: #7c3aed; color: #fff; font-weight: 700; font-size: 16px; padding: 14px 24px; border-radius: 12px; transition: background .2s;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.85 9.85 0 001.599 5.283l-1 3.652 3.891-1.634zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.149-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414z"/></svg>
-          Conversar comigo
-        </a>
+      <div>
+        <h2 class="h2-big" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 1.08; letter-spacing: -.02em; margin: 0; color: #f5f3fa;">Tecnologia simples, feita pra gerar resultado de verdade</h2>
+        <p style="font-size: 17px; line-height: 1.65; color: #c9c5d1; margin: 20px 0 0;">Sou Suelen Bueno, desenvolvedora focada em criar sites, sistemas e automações com inteligência artificial que resolvem gargalos reais do dia a dia.</p>
+        <p style="font-size: 17px; line-height: 1.65; color: #b8b3c2; margin: 14px 0 0;">Você fala direto comigo do início ao fim — sem burocracia, sem sumiço e com entregas pensadas para atrair, atender e organizar clientes.</p>
       </div>
     </div>
   </section>
 
   <!-- CTA FINAL -->
-  <section style="background: linear-gradient(160deg,#7c3aed,#4c1d95); color: #fff;">
-    <div style="max-width: 760px; margin: 0 auto; padding: 92px 28px; text-align: center;">
-      <h2 class="cta-big" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 42px; line-height: 1.08; letter-spacing: -.02em; margin: 0;">Vamos conversar sobre como usar tecnologia pra vender mais sem mais esforço?</h2>
-      <p style="font-size: 18px; line-height: 1.6; color: #d8c5ec; margin: 20px 0 0;">Me chama no WhatsApp. A conversa é rápida, sem compromisso, e você já sai com um caminho claro do que dá pra melhorar.</p>
-      <a href="https://wa.me/11972008449?text=Oi!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20queria%20saber%20mais." target="_blank" rel="noopener" class="hv-lift" style="display: inline-flex; align-items: center; gap: 10px; margin-top: 32px; background: #fff; color: #4c1d95; font-weight: 700; font-size: 17px; padding: 17px 30px; border-radius: 12px; box-shadow: 0 18px 40px -18px rgba(0,0,0,.5); transition: transform .2s;">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="#4c1d95"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.85 9.85 0 001.599 5.283l-1 3.652 3.891-1.634zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.149-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414z"/></svg>
-        Falar comigo no WhatsApp
-      </a>
+  <section style="background: #140d1d; color: #fff; padding-bottom: 96px;">
+    <div class="sec-pad" style="max-width: 820px; margin: 0 auto; padding: 88px 28px; text-align: center;">
+      <h2 class="cta-big" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px; line-height: 1.08; letter-spacing: -.02em; margin: 0; color: #f5f3fa;">Pronto pra colocar o digital pra trabalhar pelo seu negócio?</h2>
+      <p style="font-size: 17px; line-height: 1.6; color: #c4b5fd; margin: 18px auto 0; max-width: 560px;">Me manda uma mensagem no WhatsApp e vamos conversar sobre o seu momento e a melhor solução.</p>
+      <div style="margin-top: 32px;">
+        <a href="https://wa.me/11972008449?text=Oi!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20queria%20saber%20mais." target="_blank" rel="noopener" class="hv-primary" style="display: inline-flex; align-items: center; gap: 10px; background: #7c3aed; color: #fff; font-weight: 700; font-size: 16px; padding: 16px 28px; border-radius: 12px; box-shadow: 0 14px 30px -12px rgba(124,58,237,.85); transition: background .2s, transform .2s;">
+          Falar comigo no WhatsApp
+        </a>
+      </div>
     </div>
   </section>
 
-  <!-- FOOTER -->
-  <footer style="background: #0b141a; color: #d8cde0;">
-    <div style="max-width: 1180px; margin: 0 auto; padding: 52px 28px; display: flex; flex-wrap: wrap; gap: 28px; justify-content: space-between; align-items: flex-start;">
-      <div style="max-width: 340px;">
-        <div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 20px; color: #fff;">Suelen Bueno</div>
-        <p style="margin: 12px 0 0; font-size: 14.5px; line-height: 1.6; color: #a78bcf;">Sites, agentes de WhatsApp e sistemas sob medida para seus negócios.</p>
-      </div>
-      <div style="display: flex; gap: 40px;">
-        <div style="display: flex; flex-direction: column; gap: 10px;">
-          <span style="font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #8b6bab;">Contato</span>
-          <a href="https://wa.me/11972008449?text=Oi!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20queria%20saber%20mais." target="_blank" rel="noopener" class="hv-white" style="color: #d8cde0; font-size: 14.5px; transition: color .2s;">WhatsApp</a>
-          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=suelen.fbueno@gmail.com" target="_blank" rel="noopener" class="hv-white" style="color: #d8cde0; font-size: 14.5px; transition: color .2s;">E-mail</a>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 10px;">
-          <span style="font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #8b6bab;">Onde atuo</span>
-          <span style="color: #d8cde0; font-size: 14.5px;">Em todo o Brasil</span>
-        </div>
-      </div>
-    </div>
-    <div style="border-top: 1px solid #2a1f3d;"><div style="max-width: 1180px; margin: 0 auto; padding: 18px 28px; font-size: 13px; color: #8b6bab;">© Suelen Bueno. Feito pra vender mais no digital.</div></div>
-  </footer>
-
-  <!-- FLOAT WHATSAPP -->
-  <a href="https://wa.me/11972008449?text=Oi!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20queria%20saber%20mais." target="_blank" rel="noopener" class="hv-lift" aria-label="Falar no WhatsApp" style="position: fixed; right: 22px; bottom: 22px; z-index: 60; display: inline-flex; align-items: center; gap: 10px; background: #25d366; color: #4c1d95; font-weight: 700; font-size: 15px; padding: 13px 20px; border-radius: 999px; box-shadow: 0 14px 30px -8px rgba(37,211,102,.7); transition: transform .2s;">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="#4c1d95"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.85 9.85 0 001.599 5.283l-1 3.652 3.891-1.634zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.149-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414z"/></svg>
-    WhatsApp
+  <!-- BOTÃO FLUTUANTE WHATSAPP -->
+  <a href="https://wa.me/11972008449?text=Oi!%20Vi%20o%20seu%20portf%C3%B3lio%20e%20queria%20saber%20mais." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp" class="hv-lift" style="position: fixed; right: 20px; bottom: 20px; z-index: 60; display: inline-flex; align-items: center; gap: 10px; background: #22c55e; color: #fff; font-weight: 700; font-size: 15px; padding: 12px 18px; border-radius: 999px; box-shadow: 0 14px 28px -10px rgba(22,163,74,.75); transition: transform .2s;">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.85 9.85 0 001.599 5.283l-1 3.652 3.891-1.634zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.074-.149-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414z"/></svg>
+    <span>WhatsApp</span>
   </a>
+
 </div>
 </body>
 </html>
